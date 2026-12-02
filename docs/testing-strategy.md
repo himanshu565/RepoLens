@@ -19,7 +19,7 @@ Use unit tests for exhaustive edge cases, integration tests for real boundaries,
 
 ## Current executable coverage
 
-The only application currently present is the generated Nuxt welcome screen. One automated component smoke test mounts the app shell and checks for its getting-started and documentation content. The architecture and database documents describe future behavior but are not implemented. Therefore this plan does not claim that repository submission, indexing, search, authentication, or deployment behavior has been tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
+The frontend is currently the generated Nuxt welcome screen. One automated component smoke test mounts the app shell and checks for its getting-started and documentation content. The FastAPI foundation has a liveness check and unit coverage for strict GitHub URL normalization; repository persistence, submission, indexing, search, authentication, and deployment are not implemented or tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
 
 ## Planned test cases
 

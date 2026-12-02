@@ -1,6 +1,6 @@
 # RepoLens Architecture
 
-**Status:** Proposed architecture for the first release. The repository currently contains the Nuxt scaffold; the API, worker, database, and queue are not implemented yet.
+**Status:** Proposed architecture for the first release. The repository contains the Nuxt scaffold and a FastAPI foundation with liveness and GitHub URL normalization. Repository persistence, job creation, database, queue, and worker are not implemented yet.
 
 ## Overview
 
