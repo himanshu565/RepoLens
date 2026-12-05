@@ -1,6 +1,14 @@
+from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, field_validator
 
 from app.ingestion.github_url import GitHubUrlError, canonicalize_github_url
+
+
+class RepositorySubmissionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    github_url: str
 
 
 class RepositorySubmission(BaseModel):
@@ -15,3 +23,9 @@ class RepositorySubmission(BaseModel):
             return canonicalize_github_url(value)
         except GitHubUrlError as exc:
             raise ValueError(str(exc)) from exc
+
+
+class RepositorySubmissionResponse(BaseModel):
+    repository_id: UUID
+    job_id: UUID
+    status: str

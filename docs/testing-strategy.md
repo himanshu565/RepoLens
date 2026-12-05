@@ -1,6 +1,6 @@
 # RepoLens Testing Strategy
 
-**Status:** Initial test plan. The API, ingestion worker, database, queue, and RepoLens-specific UI have not been implemented; tests for those components are planned cases, not passing tests. Keep each planned case marked as pending until it exists and runs in CI.
+**Status:** Initial test plan. Repository submission persistence and URL validation are implemented with focused unit/API tests; the queue, ingestion worker, and remaining planned UI/API flows are not implemented. Keep each planned case marked as pending until it exists and runs in CI.
 
 ## Test levels and release gates
 
@@ -19,7 +19,7 @@ Use unit tests for exhaustive edge cases, integration tests for real boundaries,
 
 ## Current executable coverage
 
-The frontend is currently the generated Nuxt welcome screen. One automated component smoke test mounts the app shell and checks for its getting-started and documentation content. The FastAPI foundation has a liveness check and unit coverage for strict GitHub URL normalization; repository persistence, submission, indexing, search, authentication, and deployment are not implemented or tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
+The frontend currently has a RepoLens landing page with client-side URL validation. The FastAPI foundation has a liveness check, strict GitHub URL normalization, and a database-backed repository submission endpoint. Focused API tests cover persistence of repository/job/outbox records, idempotency, active-job conflicts, and invalid URLs using SQLite; PostgreSQL integration, queue publishing, indexing, search, authentication, and deployment are not implemented or tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
 
 ## Planned test cases
 

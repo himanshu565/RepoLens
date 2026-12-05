@@ -1,6 +1,6 @@
 # RepoLens Database Design
 
-**Status:** Proposed schema. Create and evolve it with Alembic migrations; do not call `metadata.create_all()` in production.
+**Status:** Initial submission schema implemented; remaining schema is proposed. Create and evolve it with Alembic migrations; do not call `metadata.create_all()` in production.
 
 ## Design goals
 
@@ -45,7 +45,7 @@ Durable lifecycle and retry record for one requested indexing attempt.
 
 - `id UUID PRIMARY KEY`, `repository_id UUID NOT NULL REFERENCES repositories`
 - `status TEXT NOT NULL` constrained to `queued`, `running`, `retrying`, `succeeded`, or `failed`
-- `idempotency_key TEXT NOT NULL`; unique with `repository_id`
+- `idempotency_key TEXT NOT NULL UNIQUE` — globally identifies one request; reuse with a different canonical URL returns `409`
 - `attempt_count INTEGER NOT NULL DEFAULT 0`, `max_attempts INTEGER NOT NULL`
 - `stage TEXT`, `files_scanned BIGINT NOT NULL DEFAULT 0`, `bytes_scanned BIGINT NOT NULL DEFAULT 0`
 - `requested_ref TEXT`, `resolved_commit_sha TEXT`

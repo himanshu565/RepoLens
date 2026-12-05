@@ -1,6 +1,6 @@
 # RepoLens Architecture
 
-**Status:** Proposed architecture for the first release. The repository contains the Nuxt scaffold and a FastAPI foundation with liveness and GitHub URL normalization. Repository persistence, job creation, database, queue, and worker are not implemented yet.
+**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness plus database-backed repository submission. The first Alembic migration persists repositories, idempotent queued jobs, and outbox events. Queue publishing, ingestion, and frontend submission/progress are not implemented yet.
 
 ## Overview
 
