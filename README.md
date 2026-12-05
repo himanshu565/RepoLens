@@ -4,6 +4,18 @@ AI-powered codebase intelligence and developer onboarding platform.
 
 The project is organized as a Nuxt frontend and a FastAPI backend with a separate ingestion worker.
 
+## Web app
+
+Run these commands from the repository root:
+
+```powershell
+npm install
+npm run dev
+npm test
+```
+
+Use `npm run build` to create a production build.
+
 ## API foundation
 
 The API provides `GET /healthz` and `POST /api/v1/repositories`. Submission validates and canonicalizes a public GitHub URL, then transactionally stores the repository, an idempotent queued job, and an outbox event. Queue publishing and ingestion are not implemented yet.
