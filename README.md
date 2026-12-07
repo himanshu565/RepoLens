@@ -25,12 +25,13 @@ Run the API from `services/api`:
 ```powershell
 python -m pip install -e ".[dev]"
 $env:DATABASE_URL = "postgresql+psycopg://user:password@localhost:5432/repolens"
+$env:REPOLENS_WEB_ORIGINS = "http://localhost:3000"
 python -m alembic -c alembic.ini upgrade head
 python -m uvicorn app.main:app --reload
 python -m pytest
 ```
 
-`DATABASE_URL` is required for repository submission. Keep credentials in environment variables; do not commit them.
+`DATABASE_URL` is required for repository submission. Set `REPOLENS_WEB_ORIGINS` to a comma-separated list of allowed frontend origins when they differ from the local default. The web app's API base defaults to `http://localhost:8000` and can be overridden with `NUXT_PUBLIC_API_BASE`. Keep credentials in environment variables; do not commit them.
 
 ## Architecture
 

@@ -9,17 +9,55 @@ useHead({
 const repositoryUrl = ref('')
 const errorMessage = ref('')
 const statusMessage = ref('')
+const isSubmitting = ref(false)
+const pendingSubmission = ref<{ url: string; idempotencyKey: string } | null>(null)
 
 const ownerPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/
 const repositoryPattern = /^[A-Za-z0-9._-]{1,100}$/
 const repositoryUrlPattern = /^https:\/\/github\.com\/([^/?#]+)\/([^/?#]+)$/i
+
+interface RepositorySubmissionResponse {
+  repository_id: string
+  job_id: string
+  status: 'queued'
+}
 
 function clearMessages() {
   errorMessage.value = ''
   statusMessage.value = ''
 }
 
-function validateRepository() {
+function getApiErrorMessage(payload: unknown): string | undefined {
+  if (!payload || typeof payload !== 'object') {
+    return
+  }
+
+  const detail = (payload as Record<string, unknown>).detail
+  if (!detail || typeof detail !== 'object') {
+    return
+  }
+
+  const message = (detail as Record<string, unknown>).message
+  return typeof message === 'string' ? message : undefined
+}
+
+function isRepositorySubmissionResponse(payload: unknown): payload is RepositorySubmissionResponse {
+  if (!payload || typeof payload !== 'object') {
+    return false
+  }
+
+  const response = payload as Record<string, unknown>
+  return typeof response.repository_id === 'string'
+    && typeof response.job_id === 'string'
+    && response.status === 'queued'
+}
+
+function handleRepositoryInput() {
+  clearMessages()
+  pendingSubmission.value = null
+}
+
+async function submitRepository() {
   clearMessages()
 
   if (!repositoryUrl.value) {
@@ -42,7 +80,47 @@ function validateRepository() {
     return
   }
 
-  statusMessage.value = 'The URL is valid. Repository submissions are not available yet.'
+  const submission = pendingSubmission.value?.url === repositoryUrl.value
+    ? pendingSubmission.value
+    : { url: repositoryUrl.value, idempotencyKey: crypto.randomUUID() }
+  pendingSubmission.value = submission
+  isSubmitting.value = true
+
+  try {
+    const config = useRuntimeConfig()
+    const apiBase = config.public.apiBase.replace(/\/$/, '')
+    const response = await fetch(`${apiBase}/api/v1/repositories`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': submission.idempotencyKey
+      },
+      body: JSON.stringify({ github_url: repositoryUrl.value })
+    })
+    const payload: unknown = await response.json()
+
+    if (!response.ok) {
+      errorMessage.value = getApiErrorMessage(payload) ?? `Repository submission failed (HTTP ${response.status}).`
+      return
+    }
+
+    if (response.status !== 202 || !isRepositorySubmissionResponse(payload)) {
+      errorMessage.value = 'RepoLens returned an unexpected response. Please try again.'
+      return
+    }
+
+    statusMessage.value = `Repository submission accepted and queued (job ID: ${payload.job_id}).`
+  } catch (error) {
+    if (error instanceof TypeError) {
+      errorMessage.value = 'Could not reach the RepoLens API. Check your connection and try again.'
+    } else if (error instanceof SyntaxError) {
+      errorMessage.value = 'RepoLens returned an unreadable response. Please try again.'
+    } else {
+      throw error
+    }
+  } finally {
+    isSubmitting.value = false
+  }
 }
 </script>
 
@@ -83,7 +161,7 @@ function validateRepository() {
             surface how code fits together, and help teams find their footing faster.
           </p>
 
-          <form id="connect" class="repository-form" novalidate @submit.prevent="validateRepository">
+          <form id="connect" class="repository-form" novalidate :aria-busy="isSubmitting" @submit.prevent="submitRepository">
             <label for="repository-url">Start with a public GitHub repository</label>
             <div class="input-row">
               <span class="input-icon" aria-hidden="true">
@@ -98,12 +176,13 @@ function validateRepository() {
                 inputmode="url"
                 autocomplete="url"
                 placeholder="https://github.com/owner/repository"
+                :disabled="isSubmitting"
                 :aria-invalid="Boolean(errorMessage)"
                 :aria-describedby="errorMessage ? 'repository-feedback' : 'repository-hint'"
-                @input="clearMessages"
+                @input="handleRepositoryInput"
               >
-              <button type="submit">
-                Check URL
+              <button type="submit" :disabled="isSubmitting">
+                {{ isSubmitting ? 'Submitting…' : 'Submit repository' }}
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -114,7 +193,7 @@ function validateRepository() {
               {{ statusMessage }}
             </p>
             <p v-else id="repository-hint" class="form-hint">
-              HTTPS GitHub URLs only. Your repository is not sent anywhere.
+              Public GitHub URLs are sent to RepoLens for processing; your browser does not upload source code.
             </p>
           </form>
 

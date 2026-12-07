@@ -1,10 +1,24 @@
+import os
+
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1.routes.repositories import router as repositories_router
 from app.db.session import DatabaseConfigurationError
 
 app = FastAPI(title="RepoLens API", version="0.1.0")
+web_origins = [
+    origin.strip()
+    for origin in os.getenv("REPOLENS_WEB_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=web_origins,
+    allow_methods=["POST"],
+    allow_headers=["Content-Type", "Idempotency-Key"],
+)
 app.include_router(repositories_router, prefix="/api/v1")
 
 
