@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:51:23+05:30",
+  "generatedAt": "2026-12-11T22:50:00+05:30",
   "generatedOnPlatform": "win32",
   "projectType": "webapp",
   "setup": [
@@ -20,6 +20,15 @@
       "timeoutSeconds": 300
     },
     {
+      "name": "typescript-check",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "typecheck"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
       "name": "production-build",
       "kind": "process",
       "command": "npm",
@@ -29,13 +38,26 @@
       "timeoutSeconds": 300
     },
     {
-      "name": "dev-server-serves-home",
+      "name": "production-server-serves-home",
       "kind": "http-probe",
       "startCommand": "npm",
-      "startArgs": ["run", "dev", "--", "--host", "127.0.0.1"],
+      "startArgs": ["start"],
       "url": "http://127.0.0.1:3000/",
       "verificationMethod": "http-status",
       "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "runtime-api-config-is-preserved",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["start"],
+      "env": {
+        "REPOLENS_API_BASE": "https://api.example.test"
+      },
+      "url": "http://127.0.0.1:3000/",
+      "verificationMethod": "output-contains",
+      "expected": "https://api.example.test",
       "timeoutSeconds": 120
     }
   ]

@@ -2,7 +2,7 @@
 
 AI-powered codebase intelligence and developer onboarding platform.
 
-The project is organized as a Nuxt frontend and a FastAPI backend with a separate ingestion worker.
+The project is organized as a Next.js frontend and a FastAPI backend with a separate ingestion worker.
 
 ## Web app
 
@@ -14,7 +14,7 @@ npm run dev
 npm test
 ```
 
-Use `npm run build` to create a production build.
+Use `npm run build` to create a production build and `npm start` to serve it.
 
 ## API foundation
 
@@ -31,7 +31,7 @@ python -m uvicorn app.main:app --reload
 python -m pytest
 ```
 
-`DATABASE_URL` is required for repository submission. Set `REPOLENS_WEB_ORIGINS` to a comma-separated list of allowed frontend origins when they differ from the local default. The web app's API base defaults to `http://localhost:8000` and can be overridden with `NUXT_PUBLIC_API_BASE`. Keep credentials in environment variables; do not commit them.
+`DATABASE_URL` is required for repository submission. Set `REPOLENS_WEB_ORIGINS` to a comma-separated list of allowed frontend origins when they differ from the local default. The web app's API base defaults to `http://localhost:8000` and can be overridden at runtime with `REPOLENS_API_BASE`. Keep credentials in environment variables; do not commit them.
 
 ## Architecture
 

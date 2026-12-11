@@ -1,0 +1,228 @@
+{
+  "planHash": "d85dd32e1b9267b70754b34d26c26bdc38dbb3b4b8a28ebadefd766d6d4a2b96",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-11T17:27:04.6430204Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 17527,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 D:/Projects/main 2/RepoLens/apps/web\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  6 passed (6)\r\n   Start at  22:56:57\r\n   Duration  824ms (environment 56%, import 22%, tests 15%, transform 6%, worker 1%)\r\n\r\n",
+        "durationMs": 1818,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 6,
+          "testsPassed": 6,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "typescript-check",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 868
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E build\r\n\u003E next build\r\n\r\n\u25B2 Next.js 16.5.1 (Turbopack)\r\n\u2713 Running next.config took 19ms\r\n\r\n  Creating an optimized production build ...\r\n\u2713 Compiled successfully in 90ms\r\n  Running TypeScript ...\r\n  Finished TypeScript in 322ms ...\r\n  Collecting page data using 4 workers ...\r\n  Generating static pages using 4 workers (0/3) ...\r\n\u2713 Generating static pages using 4 workers (3/3) in 102ms\r\n  Finalizing page optimization ...\r\n\r\nRoute (app)\r\n\u250C \u0192 /\r\n\u2514 \u25CB /_not-found\r\n\r\n\r\n\u25CB  (Static)   prerendered as static content\r\n\u0192  (Dynamic)  server-rendered on demand\r\n\r\n",
+        "durationMs": 2594
+      },
+      {
+        "name": "production-server-serves-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/0q9grbl2q8itk.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/0uyl-6artxdov.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0rv3z29efv-iz.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3l6_9zknbrs9d.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-2lihmh2pdnr2x.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/12zzghlqdi8c5.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1zs8xbvyjr6up.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Ctitle\u003ERepoLens \u2014 Get to know any codebase\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Get a clearer view of your software with RepoLens codebase intelligence.\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cdiv class=\u0022site-shell\u0022\u003E\u003Cheader class=\u0022topbar\u0022\u003E\u003Ca class=\u0022brand\u0022 href=\u0022#\u0022 aria-label=\u0022RepoLens home\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003E\u003Csvg viewBox=\u00220 0 32 32\u0022 fill=\u0022none\u0022\u003E\u003Cpath d=\u0022M7 8.5h11.5a3 3 0 0 1 3 3v12M25 8.5h-3.5a3 3 0 0 0-3 3v.5M7 23.5h6.5a3 3 0 0 0 3-3v-4\u0022\u003E\u003C/path\u003E\u003Ccircle cx=\u00227\u0022 cy=\u00228.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002225\u0022 cy=\u00228.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u00227\u0022 cy=\u002223.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002221.5\u0022 cy=\u002223.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002216.5\u0022 cy=\u002213\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003C/svg\u003E\u003C/span\u003E\u003Cspan\u003ERepoLens\u003C/span\u003E\u003C/a\u003E\u003Cnav class=\u0022navigation\u0022 aria-label=\u0022Main navigation\u0022\u003E\u003Ca href=\u0022#how-it-works\u0022\u003EHow it works\u003C/a\u003E\u003Ca href=\u0022#principles\u0022\u003EPrinciples\u003C/a\u003E\u003C/nav\u003E\u003Ca class=\u0022topbar-cta\u0022 href=\u0022#connect\u0022\u003EExplore your codebase \u003Cspan aria-hidden=\u0022true\u0022\u003E\u2197\u003C/span\u003E\u003C/a\u003E\u003C/header\u003E\u003Cmain\u003E\u003Csection class=\u0022hero\u0022 aria-labelledby=\u0022hero-title\u0022\u003E\u003Cdiv class=\u0022hero-copy\u0022\u003E\u003Cp class=\u0022eyebrow\u0022\u003E\u003Cspan class=\u0022eyebrow-dot\u0022 aria-hidden=\u0022true\u0022\u003E\u003C/span\u003E CODEBASE CLARITY, WITHOUT THE GUESSWORK\u003C/p\u003E\u003Ch1 id=\u0022hero-title\u0022\u003EGet to know any codebase\u003Cspan class=\u0022heading-period\u0022\u003E.\u003C/span\u003E\u003C/h1\u003E\u003Cp class=\u0022hero-description\u0022\u003EA clearer view of your software starts here. RepoLens is being built to map repositories, surface how code fits together, and help teams find their footing faster.\u003C/p\u003E\u003Cform id=\u0022connect\u0022 class=\u0022repository-form\u0022 noValidate=\u0022\u0022 aria-busy=\u0022false\u0022\u003E\u003Clabel for=\u0022repository-url\u0022\u003EStart with a public GitHub repository\u003C/label\u003E\u003Cdiv class=\u0022input-row\u0022\u003E\u003Cspan class=\u0022input-icon\u0022 aria-hidden=\u0022true\u0022\u003E\u003Csvg viewBox=\u00220 0 20 20\u0022 fill=\u0022none\u0022\u003E\u003Cpath d=\u0022M7.5 12.5 12.5 7.5M6.25 14.5l-1 1a3.182 3.182 0 0 1-4.5-4.5l4-4a3.182 3.182 0 0 1 4.5 0M13.75 5.5l1-1a3.182 3.182 0 0 1 4.5 4.5l-4 4a3.182 3.182 0 0 1-4.5 0\u0022 transform=\u0022translate(1 0)\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003C/span\u003E\u003Cinput id=\u0022repository-url\u0022 type=\u0022text\u0022 inputMode=\u0022url\u0022 autoComplete=\u0022url\u0022 placeholder=\u0022https://github.com/owner/repository\u0022 aria-invalid=\u0022false\u0022 aria-describedby=\u0022repository-hint\u0022 value=\u0022\u0022/\u003E\u003Cbutton type=\u0022submit\u0022\u003ESubmit repository\u003Cspan aria-hidden=\u0022true\u0022\u003E\u2192\u003C/span\u003E\u003C/button\u003E\u003C/div\u003E\u003Cp id=\u0022repository-hint\u0022 class=\u0022form-hint\u0022\u003EPublic GitHub URLs are sent to RepoLens for processing; your browser does not upload source code.\u003C/p\u003E\u003C/form\u003E\u003Cdiv class=\u0022hero-note\u0022\u003E\u003Cspan class=\u0022note-icon\u0022 aria-hidden=\u0022true\u0022\u003E\u2726\u003C/span\u003E\u003Cp\u003EBuilt for engineers who want context before they change a line.\u003C/p\u003E\u003C/div\u003E\u003C/div\u003E\u003Cdiv class=\u0022visual-panel\u0022 aria-hidden=\u0022true\u0022\u003E\u003Cdiv class=\u0022visual-topline\u0022\u003E\u003Cspan class=\u0022window-dots\u0022\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003C/span\u003E\u003Cspan\u003Erepository map\u003C/span\u003E\u003Cspan class=\u0022visual-live\u0022\u003E\u003Ci\u003E\u003C/i\u003E CONCEPT\u003C/span\u003E\u003C/div\u003E\u003Cdiv class=\u0022map-canvas\u0022\u003E\u003Cdiv class=\u0022map-grid\u0022\u003E\u003C/div\u003E\u003Csvg class=\u0022map-lines\u0022 viewBox=\u00220 0 500 390\u0022 preserveAspectRatio=\u0022none\u0022\u003E\u003Cpath d=\u0022M250 185 115 108M250 185 385 105M250 185 125 280M250 185 383 276M250 185 250 65M115 108 64 48M115 108 68 167M385 105 438 52M385 105 442 165M125 280 72 337M125 280 192 340M383 276 436 337M383 276 318 342M250 65 250 24\u0022\u003E\u003C/path\u003E\u003Cpath class=\u0022line-highlight\u0022 d=\u0022M250 185 385 105M250 185 125 280M115 108 68 167\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003Cdiv class=\u0022map-node node-core\u0022\u003E\u003Cspan class=\u0022node-core-mark\u0022\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003C/span\u003E\u003Cspan class=\u0022node-label\u0022\u003Eyour-repository\u003C/span\u003E\u003Cspan cla\n\u2026[truncated]",
+        "durationMs": 1173
+      },
+      {
+        "name": "runtime-api-config-is-preserved",
+        "kind": "http-probe",
+        "verificationMethod": "output-contains",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/0q9grbl2q8itk.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/0uyl-6artxdov.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0rv3z29efv-iz.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3l6_9zknbrs9d.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-2lihmh2pdnr2x.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/12zzghlqdi8c5.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1zs8xbvyjr6up.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Ctitle\u003ERepoLens \u2014 Get to know any codebase\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Get a clearer view of your software with RepoLens codebase intelligence.\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cdiv class=\u0022site-shell\u0022\u003E\u003Cheader class=\u0022topbar\u0022\u003E\u003Ca class=\u0022brand\u0022 href=\u0022#\u0022 aria-label=\u0022RepoLens home\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003E\u003Csvg viewBox=\u00220 0 32 32\u0022 fill=\u0022none\u0022\u003E\u003Cpath d=\u0022M7 8.5h11.5a3 3 0 0 1 3 3v12M25 8.5h-3.5a3 3 0 0 0-3 3v.5M7 23.5h6.5a3 3 0 0 0 3-3v-4\u0022\u003E\u003C/path\u003E\u003Ccircle cx=\u00227\u0022 cy=\u00228.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002225\u0022 cy=\u00228.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u00227\u0022 cy=\u002223.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002221.5\u0022 cy=\u002223.5\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003Ccircle cx=\u002216.5\u0022 cy=\u002213\u0022 r=\u00222.5\u0022\u003E\u003C/circle\u003E\u003C/svg\u003E\u003C/span\u003E\u003Cspan\u003ERepoLens\u003C/span\u003E\u003C/a\u003E\u003Cnav class=\u0022navigation\u0022 aria-label=\u0022Main navigation\u0022\u003E\u003Ca href=\u0022#how-it-works\u0022\u003EHow it works\u003C/a\u003E\u003Ca href=\u0022#principles\u0022\u003EPrinciples\u003C/a\u003E\u003C/nav\u003E\u003Ca class=\u0022topbar-cta\u0022 href=\u0022#connect\u0022\u003EExplore your codebase \u003Cspan aria-hidden=\u0022true\u0022\u003E\u2197\u003C/span\u003E\u003C/a\u003E\u003C/header\u003E\u003Cmain\u003E\u003Csection class=\u0022hero\u0022 aria-labelledby=\u0022hero-title\u0022\u003E\u003Cdiv class=\u0022hero-copy\u0022\u003E\u003Cp class=\u0022eyebrow\u0022\u003E\u003Cspan class=\u0022eyebrow-dot\u0022 aria-hidden=\u0022true\u0022\u003E\u003C/span\u003E CODEBASE CLARITY, WITHOUT THE GUESSWORK\u003C/p\u003E\u003Ch1 id=\u0022hero-title\u0022\u003EGet to know any codebase\u003Cspan class=\u0022heading-period\u0022\u003E.\u003C/span\u003E\u003C/h1\u003E\u003Cp class=\u0022hero-description\u0022\u003EA clearer view of your software starts here. RepoLens is being built to map repositories, surface how code fits together, and help teams find their footing faster.\u003C/p\u003E\u003Cform id=\u0022connect\u0022 class=\u0022repository-form\u0022 noValidate=\u0022\u0022 aria-busy=\u0022false\u0022\u003E\u003Clabel for=\u0022repository-url\u0022\u003EStart with a public GitHub repository\u003C/label\u003E\u003Cdiv class=\u0022input-row\u0022\u003E\u003Cspan class=\u0022input-icon\u0022 aria-hidden=\u0022true\u0022\u003E\u003Csvg viewBox=\u00220 0 20 20\u0022 fill=\u0022none\u0022\u003E\u003Cpath d=\u0022M7.5 12.5 12.5 7.5M6.25 14.5l-1 1a3.182 3.182 0 0 1-4.5-4.5l4-4a3.182 3.182 0 0 1 4.5 0M13.75 5.5l1-1a3.182 3.182 0 0 1 4.5 4.5l-4 4a3.182 3.182 0 0 1-4.5 0\u0022 transform=\u0022translate(1 0)\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003C/span\u003E\u003Cinput id=\u0022repository-url\u0022 type=\u0022text\u0022 inputMode=\u0022url\u0022 autoComplete=\u0022url\u0022 placeholder=\u0022https://github.com/owner/repository\u0022 aria-invalid=\u0022false\u0022 aria-describedby=\u0022repository-hint\u0022 value=\u0022\u0022/\u003E\u003Cbutton type=\u0022submit\u0022\u003ESubmit repository\u003Cspan aria-hidden=\u0022true\u0022\u003E\u2192\u003C/span\u003E\u003C/button\u003E\u003C/div\u003E\u003Cp id=\u0022repository-hint\u0022 class=\u0022form-hint\u0022\u003EPublic GitHub URLs are sent to RepoLens for processing; your browser does not upload source code.\u003C/p\u003E\u003C/form\u003E\u003Cdiv class=\u0022hero-note\u0022\u003E\u003Cspan class=\u0022note-icon\u0022 aria-hidden=\u0022true\u0022\u003E\u2726\u003C/span\u003E\u003Cp\u003EBuilt for engineers who want context before they change a line.\u003C/p\u003E\u003C/div\u003E\u003C/div\u003E\u003Cdiv class=\u0022visual-panel\u0022 aria-hidden=\u0022true\u0022\u003E\u003Cdiv class=\u0022visual-topline\u0022\u003E\u003Cspan class=\u0022window-dots\u0022\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003C/span\u003E\u003Cspan\u003Erepository map\u003C/span\u003E\u003Cspan class=\u0022visual-live\u0022\u003E\u003Ci\u003E\u003C/i\u003E CONCEPT\u003C/span\u003E\u003C/div\u003E\u003Cdiv class=\u0022map-canvas\u0022\u003E\u003Cdiv class=\u0022map-grid\u0022\u003E\u003C/div\u003E\u003Csvg class=\u0022map-lines\u0022 viewBox=\u00220 0 500 390\u0022 preserveAspectRatio=\u0022none\u0022\u003E\u003Cpath d=\u0022M250 185 115 108M250 185 385 105M250 185 125 280M250 185 383 276M250 185 250 65M115 108 64 48M115 108 68 167M385 105 438 52M385 105 442 165M125 280 72 337M125 280 192 340M383 276 436 337M383 276 318 342M250 65 250 24\u0022\u003E\u003C/path\u003E\u003Cpath class=\u0022line-highlight\u0022 d=\u0022M250 185 385 105M250 185 125 280M115 108 68 167\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003Cdiv class=\u0022map-node node-core\u0022\u003E\u003Cspan class=\u0022node-core-mark\u0022\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003Cspan\u003E\u003C/span\u003E\u003C/span\u003E\u003Cspan class=\u0022node-label\u0022\u003Eyour-repository\u003C/span\u003E\u003Cspan cla\n\u2026[truncated]",
+        "durationMs": 1146
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "ci"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 24912,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 30560,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typescript-check",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 30424,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 23384,
+          "Completed": true,
+          "ProcessesObserved": 17,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-server-serves-home",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "start"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 21064,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      },
+      {
+        "source": "runtime-api-config-is-preserved",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "start"
+        ],
+        "cwd": "D:\\Projects\\main 2\\RepoLens\\apps\\web",
+        "env": {
+          "REPOLENS_API_BASE": "https://api.example.test"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.12.1",
+        "cleanup": {
+          "RootProcessId": 30564,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

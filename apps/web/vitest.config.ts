@@ -1,9 +1,15 @@
-import { defineVitestConfig } from '@nuxt/test-utils/config'
+import { defineConfig } from 'vitest/config'
 
-export default defineVitestConfig({
+export default defineConfig({
+  oxc: {
+    jsx: {
+      runtime: 'automatic',
+      importSource: 'react'
+    }
+  },
   test: {
-    environment: 'nuxt',
-    include: ['tests/**/*.spec.ts'],
+    environment: 'happy-dom',
+    include: ['tests/**/*.spec.tsx'],
     testTimeout: 10_000
   }
 })

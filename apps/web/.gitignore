@@ -1,8 +1,9 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
+# Next.js outputs
+.next
+next-env.d.ts
+out
+
+# Build/cache outputs
 .cache
 dist
 
