@@ -5,7 +5,7 @@
 - Repository: `RepoLens` npm workspace.
 - Package: `apps/web` (`web`).
 - Source: Nuxt 4.7.1, Vue 3.5.46, Vue Router 5.5.3.
-- Target: Next.js App Router with React. No curated Nuxt-to-Next guide exists in this migration skill; use the official Next.js App Router documentation.
+- Target: Next.js App Router with React and Jest for unit tests. No curated Nuxt-to-Next guide exists in this migration skill; use the official Next.js App Router documentation.
 - Migration scope: the web package and its root-workspace scripts. The FastAPI API and ingestion worker are out of scope.
 
 ## Source units
@@ -44,7 +44,7 @@
 | Frontend framework and production dependencies | Nuxt 4 / Vue 3 / Vue Router 5 | Next.js 16 / React 19 | Explicitly requested full framework replacement | Keep Nuxt as primary; rejected because it would not complete the request | Target build and parity validation pending | approved change |
 | API base configuration | Runtime public config, default `http://localhost:8000`, env `NUXT_PUBLIC_API_BASE` | Runtime server env `REPOLENS_API_BASE`, same default | Remove the Nuxt-specific configuration key; deployments must update the variable | Keep legacy alias; rejected by user | Target runtime validation pending | approved change |
 | Node runtime | No declared `engines` floor; source build warns on Node v22.18.0 | Next.js requirement `>=20.9.0`; do not add a package runtime floor during this migration | Next.js framework requirement | Add a new `engines` declaration; unnecessary and would formalize a new contract | Registry metadata; validate on available Node v22.18.0 | preserved |
-| Development/startup commands | Root and package `dev` run Nuxt dev server | Next.js dev server after cutover | Target framework must own local development | Keep Nuxt `dev` indefinitely; rejected for final Next-only state | Target watch/rebuild, error surfacing, and clean-exit validation pending | unapproved |
-| Build output | Nuxt `.output` server build | Next.js `.next` build output | Native Next.js output is needed for Next build/startup | Adapt Next output directory; does not preserve Nuxt output contents or deployment contract | No repository consumer found; target build pending | unapproved |
-| `generate` command | `nuxt generate` static generation | Not yet selected; Next runtime config uses request-time environment values, unlike static export | Next static export could freeze public runtime configuration | Keep the old generator (would retain Nuxt); map to `next build` (changes semantics); static export (changes config semantics) | Command and consumer review pending | unapproved |
-| Test command/provider | Vitest `vitest run`; 6 tests | Preserve Vitest and the `test` command at cutover, with React-compatible tests | Keep test command and test runner stable | Replace test runner; unnecessary | Target suite pending | preserved |
+| Development/startup commands | Root and package `dev` run Nuxt dev server | Next.js dev server on port 3000 | Target framework must own local development | Keep Nuxt `dev` indefinitely; rejected for final Next-only state | Startup, rebuild, error reporting, recovery, and shutdown checks passed | approved change |
+| Build output | Nuxt `.output` server build | Next.js `.next` build output | Native Next.js output is needed for Next build/startup | Adapt Next output directory; does not preserve Nuxt output contents or deployment contract | Production build and HTTP 200 startup probe passed | approved change |
+| `generate` command | `nuxt generate` static generation | Removed; `build` creates the Next server build | Next static export could freeze request-time runtime configuration | Keep the old generator (would retain Nuxt); map to `next build` (changes semantics); static export (changes config semantics) | No repository consumer found; `generate` removed from scripts | approved change |
+| Test command/provider | Vitest `vitest run`; 6 tests | Jest with React/jsdom; 6 tests | Preserve the stable `test` command and remove Vite/Vitest per user request | Keep Vitest, which requires Vite | All six tests passed under Jest; standalone validation passed | approved change |

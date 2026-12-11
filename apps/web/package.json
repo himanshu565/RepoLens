@@ -5,9 +5,8 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev --port 3000",
-    "preview": "next start --port 3000",
     "start": "next start --port 3000",
-    "test": "vitest run",
+    "test": "jest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,8 +17,8 @@
   "devDependencies": {
     "@testing-library/react": "^16.3.0",
     "@types/react": "19.3.3",
-    "happy-dom": "^21.0.4",
-    "typescript": "7.0.2",
-    "vitest": "^5.1.2"
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "typescript": "7.0.2"
   }
 }

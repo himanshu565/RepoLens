@@ -1,11 +1,25 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import RepositoryForm from '../../app/repository-form'
+import { afterEach, describe, expect, it, jest } from '@jest/globals'
+import RepositoryForm from '../app/repository-form'
+
+const originalFetch = globalThis.fetch
+
+function mockResponse(body: object, status: number): Response {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => body
+  } as Response
+}
 
 afterEach(() => {
   cleanup()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
+  jest.restoreAllMocks()
+  if (originalFetch) {
+    globalThis.fetch = originalFetch
+  } else {
+    Reflect.deleteProperty(globalThis, 'fetch')
+  }
 })
 
 describe('RepoLens repository form', () => {
@@ -40,13 +54,13 @@ describe('RepoLens repository form', () => {
   })
 
   it('submits a valid URL with an idempotency key and reports the queued job', async () => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
-    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    jest.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
+    const fetchMock = jest.fn<typeof fetch>().mockResolvedValue(mockResponse({
       repository_id: 'repository-1',
       job_id: 'job-1',
       status: 'queued'
-    }), { status: 202 }))
-    vi.stubGlobal('fetch', fetchMock)
+    }, 202))
+    globalThis.fetch = fetchMock
     render(<RepositoryForm apiBase="http://localhost:8000/" />)
     const input = screen.getByLabelText('Start with a public GitHub repository')
 
@@ -64,10 +78,10 @@ describe('RepoLens repository form', () => {
   })
 
   it('shows API errors instead of reporting successful submission', async () => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    jest.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
+    globalThis.fetch = jest.fn<typeof fetch>().mockResolvedValue(mockResponse({
       detail: { code: 'ingestion_already_active', message: 'An ingestion for this repository is already active.' }
-    }), { status: 409 })))
+    }, 409))
     render(<RepositoryForm apiBase="http://localhost:8000" />)
     const input = screen.getByLabelText('Start with a public GitHub repository')
 
@@ -79,15 +93,15 @@ describe('RepoLens repository form', () => {
   })
 
   it('reuses the idempotency key when retrying after a network error', async () => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
-    const fetchMock = vi.fn()
+    jest.spyOn(crypto, 'randomUUID').mockReturnValue('request-1')
+    const fetchMock = jest.fn<typeof fetch>()
       .mockRejectedValueOnce(new TypeError('Network unavailable'))
-      .mockResolvedValueOnce(new Response(JSON.stringify({
+      .mockResolvedValueOnce(mockResponse({
         repository_id: 'repository-1',
         job_id: 'job-1',
         status: 'queued'
-      }), { status: 202 }))
-    vi.stubGlobal('fetch', fetchMock)
+      }, 202))
+    globalThis.fetch = fetchMock
     render(<RepositoryForm apiBase="http://localhost:8000" />)
     const input = screen.getByLabelText('Start with a public GitHub repository')
     const form = input.closest('form')!

@@ -2,10 +2,7 @@
 .next
 next-env.d.ts
 out
-
-# Build/cache outputs
-.cache
-dist
+*.tsbuildinfo
 
 # Node dependencies
 node_modules

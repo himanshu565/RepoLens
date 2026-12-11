@@ -3,8 +3,6 @@
 !.env.example
 
 node_modules/
-.nuxt/
-.output/
 dist/
 
 __pycache__/
