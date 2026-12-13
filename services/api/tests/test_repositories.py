@@ -147,6 +147,37 @@ def test_submission_rejects_unexpected_request_fields(client: TestClient) -> Non
     assert response.status_code == 422
 
 
+def test_job_status_returns_persisted_progress(client: TestClient) -> None:
+    submission = client.post(
+        "/api/v1/repositories",
+        headers={"Idempotency-Key": "request-1"},
+        json={"github_url": "https://github.com/example/repo"},
+    )
+    job_id = submission.json()["job_id"]
+
+    response = client.get(f"/api/v1/jobs/{job_id}")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "job_id": job_id,
+        "repository_id": submission.json()["repository_id"],
+        "status": "queued",
+        "stage": None,
+        "attempt_count": 0,
+        "files_scanned": 0,
+        "bytes_scanned": 0,
+        "error_code": None,
+        "error_message": None,
+    }
+
+
+def test_job_status_returns_not_found_for_unknown_job(client: TestClient) -> None:
+    response = client.get("/api/v1/jobs/00000000-0000-0000-0000-000000000000")
+
+    assert response.status_code == 404
+    assert response.json()["detail"]["code"] == "job_not_found"
+
+
 def test_submission_without_database_configuration_returns_service_unavailable(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

@@ -18,7 +18,7 @@ Use `npm run build` to create a production build and `npm start` to serve it.
 
 ## API foundation
 
-The API provides `GET /healthz` and `POST /api/v1/repositories`. Submission validates and canonicalizes a public GitHub URL, then transactionally stores the repository, an idempotent queued job, and an outbox event. Queue publishing and ingestion are not implemented yet.
+The API provides `GET /healthz`, `POST /api/v1/repositories`, and `GET /api/v1/jobs/{job_id}`. Submission validates and canonicalizes a public GitHub URL, then transactionally stores the repository, an idempotent queued job, and an outbox event. Queue publishing and ingestion are not implemented yet.
 
 Run the API from `services/api`:
 

@@ -1,6 +1,6 @@
 # RepoLens Architecture
 
-**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness plus database-backed repository submission. The first Alembic migration persists repositories, idempotent queued jobs, and outbox events. Queue publishing, ingestion, and frontend submission/progress are not implemented yet.
+**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness, database-backed repository submission, and persisted job-status reads. The first Alembic migration persists repositories, idempotent queued jobs, and outbox events. Queue publishing, ingestion, and frontend submission/progress are not implemented yet.
 
 ## Overview
 

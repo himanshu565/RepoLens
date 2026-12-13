@@ -4,6 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.v1.routes.jobs import router as jobs_router
 from app.api.v1.routes.repositories import router as repositories_router
 from app.db.session import DatabaseConfigurationError
 
@@ -20,6 +21,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Idempotency-Key"],
 )
 app.include_router(repositories_router, prefix="/api/v1")
+app.include_router(jobs_router, prefix="/api/v1")
 
 
 @app.exception_handler(DatabaseConfigurationError)
