@@ -11,6 +11,8 @@ from app.db.base import Base
 from app.db.session import get_engine, get_session
 from app.main import app
 from app.models import IngestionJob, OutboxEvent, Repository
+from app.workers.celery_app import INGESTION_TASK_NAME, celery_app
+from app.workers.outbox_dispatcher import dispatch_pending_events, publish_ingestion_job
 
 
 @pytest.fixture
@@ -176,6 +178,70 @@ def test_job_status_returns_not_found_for_unknown_job(client: TestClient) -> Non
 
     assert response.status_code == 404
     assert response.json()["detail"]["code"] == "job_not_found"
+
+
+def test_outbox_dispatch_marks_event_dispatched(
+    client: TestClient,
+    database_engine: Engine,
+) -> None:
+    submission = client.post(
+        "/api/v1/repositories",
+        headers={"Idempotency-Key": "request-1"},
+        json={"github_url": "https://github.com/example/repo"},
+    )
+    published_job_ids: list[str] = []
+
+    with Session(database_engine) as session:
+        dispatched = dispatch_pending_events(session, published_job_ids.append)
+        event = session.scalar(select(OutboxEvent))
+
+    assert dispatched == 1
+    assert published_job_ids == [submission.json()["job_id"]]
+    assert event.dispatched_at is not None
+    assert event.attempt_count == 1
+
+
+def test_outbox_dispatch_retries_failed_publication(
+    client: TestClient,
+    database_engine: Engine,
+) -> None:
+    client.post(
+        "/api/v1/repositories",
+        headers={"Idempotency-Key": "request-1"},
+        json={"github_url": "https://github.com/example/repo"},
+    )
+
+    def fail_publication(_job_id: str) -> None:
+        raise ConnectionError("Broker unavailable")
+
+    with Session(database_engine) as session:
+        assert dispatch_pending_events(session, fail_publication) == 0
+        event = session.scalar(select(OutboxEvent))
+        assert event.dispatched_at is None
+        assert event.attempt_count == 1
+
+        assert dispatch_pending_events(session, lambda _job_id: None) == 1
+        session.refresh(event)
+        assert event.dispatched_at is not None
+        assert event.attempt_count == 2
+
+
+def test_publish_ingestion_job_sends_only_job_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    published: list[tuple[str, dict[str, object]]] = []
+
+    def capture_task(task_name: str, **kwargs: object) -> None:
+        published.append((task_name, kwargs))
+
+    monkeypatch.setenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
+    monkeypatch.setattr(celery_app, "send_task", capture_task)
+
+    publish_ingestion_job("job-1")
+
+    assert published == [
+        (INGESTION_TASK_NAME, {"args": ["job-1"], "task_id": "job-1"})
+    ]
 
 
 def test_submission_without_database_configuration_returns_service_unavailable(

@@ -1,6 +1,6 @@
 # RepoLens Architecture
 
-**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness, database-backed repository submission, and persisted job-status reads. The first Alembic migration persists repositories, idempotent queued jobs, and outbox events. Queue publishing, ingestion, and frontend submission/progress are not implemented yet.
+**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness, database-backed repository submission, persisted job-status reads, and an opt-in transactional outbox dispatcher. The dispatcher publishes job IDs to Redis using PostgreSQL row locks; the Celery ingestion task, repository processing, and frontend submission/progress are not implemented yet.
 
 ## Overview
 

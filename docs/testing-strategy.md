@@ -19,7 +19,7 @@ Use unit tests for exhaustive edge cases, integration tests for real boundaries,
 
 ## Current executable coverage
 
-The frontend currently has a RepoLens landing page with client-side URL validation. The FastAPI foundation has a liveness check, strict GitHub URL normalization, database-backed repository submission, and persisted job-status reads. Focused API tests cover submission persistence, idempotency, active-job conflicts, invalid URLs, and job status/unknown IDs using SQLite; PostgreSQL integration, queue publishing, indexing, search, authentication, and deployment are not implemented or tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
+The frontend currently has a RepoLens landing page with client-side URL validation. The FastAPI foundation has a liveness check, strict GitHub URL normalization, database-backed repository submission, persisted job-status reads, and an opt-in outbox dispatcher. Focused API tests cover submission persistence, idempotency, active-job conflicts, invalid URLs, job status/unknown IDs, and outbox dispatch retries using SQLite; PostgreSQL/Redis runtime integration, the Celery consumer, indexing, search, authentication, and deployment are not implemented or tested. The component smoke test is not a substitute for browser-based accessibility or end-to-end testing; add those as product UI and API flows are implemented. Do not make a test pass by mocking behavior that does not yet exist.
 
 ## Planned test cases
 
