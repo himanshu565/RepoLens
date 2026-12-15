@@ -37,7 +37,7 @@ python -m uvicorn app.main:app --reload
 python -m pytest
 ```
 
-The Compose file starts PostgreSQL and Redis bound to localhost. Replace the sample local password before starting; never reuse it outside local development or commit real credentials. `DATABASE_URL` is required for repository storage. Set `REPOLENS_OUTBOX_DISPATCHER_ENABLED` to `true` only when both `DATABASE_URL` and `CELERY_BROKER_URL` are configured. The worker task is not implemented yet, so published jobs remain queued until that next step is built. Set `REPOLENS_WEB_ORIGINS` to a comma-separated list of allowed frontend origins when they differ from the local default. The web app's API base defaults to `http://localhost:8000` and can be overridden at runtime with `REPOLENS_API_BASE`.
+The Compose file starts PostgreSQL and Redis bound to localhost. Replace the sample local password before starting; never reuse it outside local development or commit real credentials. `DATABASE_URL` is required for repository storage. Set `REPOLENS_OUTBOX_DISPATCHER_ENABLED` to `true` only when both `DATABASE_URL` and `CELERY_BROKER_URL` are configured. The Celery task now claims jobs with guarded state transitions and suppresses duplicate delivery; repository processing will be added on the next ingestion stage. Set `REPOLENS_WEB_ORIGINS` to a comma-separated list of allowed frontend origins when they differ from the local default. The web app's API base defaults to `http://localhost:8000` and can be overridden at runtime with `REPOLENS_API_BASE`.
 
 See [backend learnings](./docs/learn.md) for design notes and trade-offs.
 

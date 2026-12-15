@@ -28,6 +28,13 @@ PostgreSQL is the chosen database for this backend, not an optional optimization
 
 SQLite remains useful for fast unit tests, but it does not exercise PostgreSQL row-locking behavior. Validate concurrent dispatch against PostgreSQL before relying on multi-instance operation.
 
+## Snapshot and file-version schema
+
+- `repository_snapshots` identifies one immutable file tree per repository commit. A unique repository/commit constraint makes the same commit reusable.
+- `source_files` stores metadata for a path/content-hash version, not raw source bodies. Unchanged versions can be reused by later snapshots.
+- `snapshot_files` records membership for each snapshot. Its composite foreign keys enforce that the snapshot, source-file version, repository, and copied path agree.
+- The schema protects membership and uniqueness, but application code must still build all membership rows transactionally before changing a snapshot to `ready`.
+
 ## Current boundary
 
-This step publishes job IDs to Redis but does not yet register or run a Celery ingestion task. The next backend step must implement the task consumer, claim jobs with guarded state transitions, and verify duplicate delivery behavior.
+The Celery task consumer now claims queued or retrying jobs with a conditional state transition, increments the durable attempt count, and ignores terminal or already-running deliveries. Success, retryable failure, permanent failure, and unexpected failure update PostgreSQL directly. The worker processor is still a boundary to implement: it must fetch and scan repositories before snapshot persistence is added.

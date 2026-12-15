@@ -1,6 +1,6 @@
 # RepoLens Database Design
 
-**Status:** Initial submission schema implemented; remaining schema is proposed. Create and evolve it with Alembic migrations; do not call `metadata.create_all()` in production.
+**Status:** Repository submission and Milestone 1 snapshot/file-version schemas are implemented; ingestion and later intelligence schemas remain proposed. Create and evolve it with Alembic migrations; do not call `metadata.create_all()` in production.
 
 ## Design goals
 

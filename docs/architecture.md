@@ -1,6 +1,6 @@
 # RepoLens Architecture
 
-**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness, database-backed repository submission, persisted job-status reads, and an opt-in transactional outbox dispatcher. The dispatcher publishes job IDs to Redis using PostgreSQL row locks; the Celery ingestion task, repository processing, and frontend submission/progress are not implemented yet.
+**Status:** In progress. The repository contains the Nuxt landing page and a FastAPI foundation with liveness, database-backed repository submission, persisted job-status reads, and an opt-in transactional outbox dispatcher. Alembic includes repository snapshot, source-file version, and snapshot membership tables. The dispatcher publishes job IDs to Redis using PostgreSQL row locks; the Celery consumer now performs guarded job claims and duplicate suppression, while repository processing and frontend submission/progress remain.
 
 ## Overview
 
